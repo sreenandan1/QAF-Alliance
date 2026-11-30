@@ -579,9 +579,9 @@ h1, h2, h3, h4 {
   margin: 0 auto;
 }
 
-/* Royal Prestige Seal Pill */
+/* Royal Prestige Seal Pill (Hidden per user request) */
 .hero-sov__seal {
-  display: inline-flex;
+  display: none !important;
   align-items: center;
   gap: 0.65rem;
   padding: 0.48rem 1.35rem;
@@ -2302,7 +2302,7 @@ h1, h2, h3, h4 {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--gold-dark);
+  color: var(--gold2);
 }
 
 .proj-lux--b .proj-lux__sector {
@@ -2336,9 +2336,9 @@ h1, h2, h3, h4 {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  opacity: 0.85;
+  opacity: 0.95;
   margin-bottom: 0.25rem;
-  color: var(--gold-dark);
+  color: var(--gold2);
 }
 
 .proj-lux--b .proj-lux__label {
@@ -2348,7 +2348,7 @@ h1, h2, h3, h4 {
 .proj-lux__desc {
   font-size: 0.98rem;
   line-height: 1.6;
-  color: var(--ink-light);
+  color: rgba(250, 247, 240, 0.88);
 }
 
 .proj-lux--b .proj-lux__desc {
@@ -3600,13 +3600,18 @@ h1, h2, h3, h4 {
     border: 1px solid rgba(197, 160, 89, 0.35);
     font-size: 0.82rem;
     line-height: 1.48;
+    color: rgba(250, 247, 240, 0.88);
     margin: 1.2rem auto 0;
+  }
+
+  .train__delivery-card-centered b {
+    color: var(--gold2);
   }
 
   .train__delivery-card-centered .train__badge-icon {
     flex-shrink: 0;
     margin-top: 2px;
-    color: var(--gold-dark);
+    color: var(--gold);
   }
 
   .train__domain-banner {
@@ -3836,11 +3841,13 @@ h1, h2, h3, h4 {
     font-size: 1.05rem;
     line-height: 1.35;
     margin-bottom: 0.35rem;
+    color: var(--cream);
   }
 
   .contact__cta-box p {
     font-size: 0.86rem;
     line-height: 1.5;
+    color: rgba(250, 247, 240, 0.85);
   }
 
   .contact__assurance-card {
@@ -5014,7 +5021,7 @@ h1, h2, h3, h4 {
   border-radius: 10px;
   border: none;
   background: transparent;
-  color: var(--muted);
+  color: rgba(250, 247, 240, 0.75);
   font-family: var(--sans);
   font-weight: 600;
   font-size: 0.95rem;
@@ -5024,12 +5031,12 @@ h1, h2, h3, h4 {
 }
 
 .train__domain-btn:hover {
-  color: var(--g8);
-  background: rgba(197, 160, 89, 0.08);
+  color: var(--cream);
+  background: rgba(197, 160, 89, 0.12);
 }
 
 .train__domain-btn.is-active {
-  color: var(--g8);
+  color: var(--gold2);
   font-weight: 700;
 }
 
@@ -5039,15 +5046,16 @@ h1, h2, h3, h4 {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: rgba(197, 160, 89, 0.2);
-  color: var(--gold-dark);
+  background: rgba(197, 160, 89, 0.22);
+  color: var(--gold2);
   font-size: 0.75rem;
   font-weight: 700;
 }
 
 .train__domain-btn.is-active .train__domain-count {
-  background: var(--gold-dark);
-  color: var(--cream);
+  background: var(--gold);
+  color: #02110c;
+  font-weight: 800;
 }
 
 .train__domain-active-bar {
@@ -5245,7 +5253,7 @@ h1, h2, h3, h4 {
   align-items: flex-start;
   gap: 0.55rem;
   font-size: 0.88rem;
-  color: var(--ink);
+  color: rgba(250, 247, 240, 0.9);
   line-height: 1.45;
   font-weight: 500;
 }
@@ -5255,7 +5263,7 @@ h1, h2, h3, h4 {
 }
 
 .proj-lux__area-check {
-  color: #2D6A4F;
+  color: var(--gold);
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -5265,13 +5273,13 @@ h1, h2, h3, h4 {
 }
 
 .proj-lux .link-gold {
-  color: var(--gold-dark);
-  border-bottom: 1px solid rgba(158, 122, 51, 0.35);
+  color: var(--gold2);
+  border-bottom: 1px solid rgba(229, 185, 95, 0.5);
 }
 
 .proj-lux .link-gold:hover {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
+  color: var(--cream);
+  border-bottom-color: var(--gold);
 }
 
 .proj-lux--b .link-gold {
@@ -5360,8 +5368,9 @@ h1, h2, h3, h4 {
   line-height: 1.55;
 }
 
+/* Professional Credentials Notice (Hidden per user request) */
 .cred-disclaimer-card {
-  display: flex;
+  display: none !important;
   align-items: flex-start;
   gap: 1.2rem;
   margin: 3.5rem auto 0;
@@ -5581,13 +5590,13 @@ h1, h2, h3, h4 {
 .contact__cta-box h4 {
   font-family: var(--serif);
   font-size: 1.15rem;
-  color: var(--g8);
+  color: var(--cream);
   margin-bottom: 0.4rem;
 }
 
 .contact__cta-box p {
   font-size: 0.9rem;
-  color: var(--ink-light);
+  color: rgba(250, 247, 240, 0.85);
   line-height: 1.5;
 }
 
@@ -6182,6 +6191,10 @@ h1, h2, h3, h4 {
   transition: all 0.25s var(--ease);
 }
 
+.train__search-input::placeholder {
+  color: rgba(250, 247, 240, 0.6);
+}
+
 .train__search-input:focus {
   border-color: var(--gold);
   box-shadow: 0 4px 15px rgba(197, 160, 89, 0.25);
@@ -6230,9 +6243,17 @@ h1, h2, h3, h4 {
   background: rgba(197, 160, 89, 0.12);
   border: 1px solid rgba(197, 160, 89, 0.35);
   font-size: 0.86rem;
-  color: var(--ink-light);
+  color: rgba(250, 247, 240, 0.88);
   line-height: 1.5;
   text-align: center;
+}
+
+.train__delivery-card-centered b {
+  color: var(--gold2);
+}
+
+.train__delivery-card-centered .train__badge-icon {
+  color: var(--gold);
 }
 
 .train__domain-banner {
@@ -6274,6 +6295,13 @@ h1, h2, h3, h4 {
   margin: 0 auto;
 }
 
+.team-exec-grid--single {
+  display: flex;
+  justify-content: center;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
 @media (max-width: 900px) {
   .team-exec-grid {
     grid-template-columns: 1fr;
@@ -6294,6 +6322,64 @@ h1, h2, h3, h4 {
   display: flex;
   flex-direction: column;
   color: var(--cream);
+}
+
+.team-exec-card--spotlight {
+  width: 100%;
+  max-width: 920px;
+  padding: clamp(2.2rem, 4vw, 3.4rem);
+  background: radial-gradient(circle at 10% 15%, rgba(18, 75, 58, 0.35) 0%, rgba(4, 24, 18, 0.88) 70%);
+  border: 1.5px solid rgba(229, 185, 95, 0.45);
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.6), 0 0 35px rgba(197, 160, 89, 0.15);
+}
+
+.team-exec-card__badge-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.45rem;
+}
+
+.team-exec-card__status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(45, 106, 79, 0.35);
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  color: var(--gold3);
+}
+
+.team-exec-card--spotlight .team-exec-card__name {
+  font-size: clamp(2rem, 3.6vw, 2.6rem);
+}
+
+.team-exec-card--spotlight .team-exec-card__bio {
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: rgba(250, 247, 240, 0.9);
+  margin-bottom: 2rem;
+}
+
+.team-exec-card--spotlight .team-exec-card__specs {
+  padding: 1.6rem 1.8rem;
+}
+
+.team-exec-card--spotlight .team-exec-card__specs-list {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.75rem 1.8rem;
+}
+
+.team-exec-card--spotlight .team-exec-card__specs-list li {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgba(250, 247, 240, 0.92);
 }
 
 .team-exec-card::before {
@@ -6565,6 +6651,188 @@ body,
   .reveal-left,
   .reveal-right,
   .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}
+
+/* ==========================================================================
+   MOBILE VIEW SCROLL-REDUCTION ARCHITECTURE
+   (Progressive Disclosure, Collapsible Accordions & Horizontal Swipe Tracks)
+   ========================================================================== */
+
+/* 1. Base / Desktop Defaults */
+.train__mobile-expand-wrap {
+  display: none;
+}
+
+.proj-lux__areas-toggle {
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  cursor: default;
+}
+
+.proj-lux__toggle-icon {
+  display: none;
+}
+
+/* 2. Mobile Optimizations (<= 768px) */
+@media (max-width: 768px) {
+  /* Tighter, elegant mobile vertical spacing */
+  .sec {
+    padding: clamp(2.8rem, 6.5vw, 3.8rem) 0;
+  }
+
+  /* --- A. Training Progressive Disclosure ("Show More / Show Fewer") --- */
+  .course-card-lux--hidden-mobile {
+    display: none !important;
+  }
+
+  .train__mobile-expand-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.6rem;
+  }
+
+  .train__mobile-expand-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.8rem;
+    border-radius: 999px;
+    background: rgba(197, 160, 89, 0.12);
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    color: var(--gold2);
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    transition: all 0.25s var(--ease);
+  }
+
+  .train__mobile-expand-btn:active {
+    background: var(--gold);
+    color: #02110c;
+    transform: scale(0.98);
+  }
+
+  /* --- B. Case Studies Collapsible Key Focus Areas Accordion --- */
+  .proj-lux__areas-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    background: rgba(197, 160, 89, 0.1);
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    color: var(--gold2);
+    cursor: pointer;
+    margin-top: 0.25rem;
+    text-align: left;
+    transition: all 0.2s ease;
+  }
+
+  .proj-lux__areas-toggle:active {
+    background: rgba(197, 160, 89, 0.2);
+  }
+
+  .proj-lux__areas-toggle .proj-lux__label {
+    margin-bottom: 0 !important;
+    color: var(--gold2);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .proj-lux__toggle-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold2);
+    flex-shrink: 0;
+  }
+
+  .proj-lux__areas-list {
+    display: none !important;
+    margin-top: 0.75rem;
+  }
+
+  .proj-lux__areas-list.is-expanded {
+    display: flex !important;
+  }
+
+  /* --- C. Multi-Card Touch Swipe Carousels (Core Values, Global Standards, Industries) --- */
+  .values-grid,
+  .std-grid-lux,
+  .ind-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 1.15rem;
+    padding: 0.5rem 1.25rem 1.4rem;
+    margin-left: -1.25rem;
+    margin-right: -1.25rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(197, 160, 89, 0.4) rgba(0, 0, 0, 0.2);
+  }
+
+  .values-grid::-webkit-scrollbar,
+  .std-grid-lux::-webkit-scrollbar,
+  .ind-grid::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .values-grid::-webkit-scrollbar-track,
+  .std-grid-lux::-webkit-scrollbar-track,
+  .ind-grid::-webkit-scrollbar-track {
+    background: rgba(197, 160, 89, 0.08);
+    border-radius: 999px;
+    margin: 0 1.25rem;
+  }
+
+  .values-grid::-webkit-scrollbar-thumb,
+  .std-grid-lux::-webkit-scrollbar-thumb,
+  .ind-grid::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 999px;
+  }
+
+  .values-grid .value-card {
+    flex: 0 0 82vw !important;
+    max-width: 320px;
+    scroll-snap-align: center;
+  }
+
+  .std-grid-lux .std-card-lux {
+    flex: 0 0 80vw !important;
+    max-width: 320px;
+    scroll-snap-align: center;
+  }
+
+  .ind-grid .ind-card {
+    flex: 0 0 82vw !important;
+    max-width: 330px;
+    min-height: 310px;
+    scroll-snap-align: center;
+  }
+
+  /* Ensure horizontal carousel cards render immediately without flicker */
+  .values-grid .reveal-up,
+  .std-grid-lux .reveal-up,
+  .ind-grid .reveal-up {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

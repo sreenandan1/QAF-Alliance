@@ -1,8 +1,18 @@
-import { Sparkles, ArrowRight, Clock, CheckCircle2, ShieldCheck, Info } from 'lucide-react'
+import { useState } from 'react'
+import { Sparkles, ArrowRight, Clock, CheckCircle2, ShieldCheck, Info, ChevronDown, ChevronUp } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import { projects, caseStudyNotice } from '../data/content.js'
 
 export default function Projects() {
+  const [expandedProjects, setExpandedProjects] = useState({})
+
+  const toggleProject = (idx) => {
+    setExpandedProjects((prev) => ({
+      ...prev,
+      [idx]: !prev[idx]
+    }))
+  }
+
   return (
     <section id="projects" className="sec sec--deep projects-sec">
       <div className="wrap">
@@ -56,9 +66,22 @@ export default function Projects() {
                     <p className="proj-lux__desc">{p.result}</p>
                   </div>
 
-                  <div className="proj-lux__section">
-                    <span className="proj-lux__label">Key Focus Areas & Deliverables:</span>
-                    <ul className="proj-lux__areas-list">
+                  <div className="proj-lux__section proj-lux__section--areas">
+                    <button
+                      type="button"
+                      onClick={() => toggleProject(n)}
+                      className="proj-lux__areas-toggle"
+                      aria-expanded={Boolean(expandedProjects[n])}
+                    >
+                      <span className="proj-lux__label">
+                        Key Focus Areas & Deliverables ({p.areas.length})
+                      </span>
+                      <span className="proj-lux__toggle-icon">
+                        {expandedProjects[n] ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                      </span>
+                    </button>
+
+                    <ul className={`proj-lux__areas-list ${expandedProjects[n] ? 'is-expanded' : ''}`}>
                       {p.areas.map((area) => (
                         <li key={area}>
                           <CheckCircle2 size={14} className="proj-lux__area-check" />

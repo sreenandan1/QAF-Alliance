@@ -702,23 +702,6 @@ export const team = [
     ],
     image: assetUrl('images/team-aisha.jpg'),
     fallback: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80'
-  },
-  {
-    name: 'Technical Director',
-    role: 'Technical Director – Auditing & Hospitality Excellence',
-    credentials: 'LQA & Mystery Audit Specialist',
-    experience: 'Senior Technical Lead',
-    initials: 'TD',
-    bio: 'A dedicated technical professional with experience in hospitality quality assessments, LQA standards, mystery guest audits and operational excellence across regional luxury hospitality venues.',
-    specialisations: [
-      'Hospitality quality assessments',
-      'Mystery audit programmes',
-      'Service excellence evaluations',
-      'Audit methodology and reporting',
-      'Multi-location assessment programmes'
-    ],
-    image: assetUrl('images/team-daniel.jpg'),
-    fallback: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80'
   }
 ]
 

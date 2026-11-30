@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Sparkles,
@@ -8,7 +8,9 @@ import {
   Users,
   Search,
   ArrowRight,
-  BookOpen
+  BookOpen,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import { trainingDomains, trainingNote } from '../data/content.js'
@@ -16,7 +18,13 @@ import { trainingDomains, trainingNote } from '../data/content.js'
 export default function Training({ onOpenConsultation }) {
   const [activeDomainIdx, setActiveDomainIdx] = useState(0)
   const [searchQuery, setSearchQuery] = useState('')
+  const [expandedMobile, setExpandedMobile] = useState(false)
   const currentDomain = trainingDomains[activeDomainIdx]
+
+  // Reset mobile expansion when switching domain or searching
+  useEffect(() => {
+    setExpandedMobile(false)
+  }, [activeDomainIdx, searchQuery])
 
   // Filtered courses based on domain and search term
   const displayedCourses = useMemo(() => {
@@ -135,7 +143,12 @@ export default function Training({ onOpenConsultation }) {
           >
             {displayedCourses.length > 0 ? (
               displayedCourses.map((course, cIdx) => (
-                <div key={course.title} className="course-card-lux">
+                <div
+                  key={course.title}
+                  className={`course-card-lux ${
+                    cIdx >= 3 && !expandedMobile ? 'course-card-lux--hidden-mobile' : ''
+                  }`}
+                >
                   <div className="course-card-lux__top">
                     <span className="course-card-lux__num">
                       {cIdx < 9 ? `0${cIdx + 1}` : cIdx + 1}
@@ -181,6 +194,25 @@ export default function Training({ onOpenConsultation }) {
             )}
           </motion.div>
         </AnimatePresence>
+
+        {/* Mobile Progressive Disclosure: Expand / Collapse Courses */}
+        {displayedCourses.length > 3 && (
+          <div className="train__mobile-expand-wrap">
+            <button
+              type="button"
+              onClick={() => setExpandedMobile(!expandedMobile)}
+              className="train__mobile-expand-btn"
+              aria-label={expandedMobile ? 'Show fewer courses' : 'Show all courses in this domain'}
+            >
+              <span>
+                {expandedMobile
+                  ? 'Show Fewer Courses'
+                  : `Show All Courses (+${displayedCourses.length - 3} More)`}
+              </span>
+              {expandedMobile ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   )

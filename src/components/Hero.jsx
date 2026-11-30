@@ -42,17 +42,6 @@ export default function Hero({ ready, onOpenConsultation }) {
       </div>
 
       <div className="wrap hero-sov__content-wrap">
-        {/* Top Royal Accreditation Seal Pill */}
-        <motion.div
-          className="hero-sov__seal"
-          initial={{ opacity: 0, y: -16 }}
-          animate={ready ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.15 }}
-        >
-          <Sparkles size={13} className="hero-sov__seal-icon" />
-          <span>{site.name} &bull; UNITED ARAB EMIRATES &bull; {site.tagline}</span>
-        </motion.div>
-
         {/* Grand Sovereign Title — Refined Editorial Proportions */}
         <div className="hero-sov__headline-box">
           <h1 className="hero-sov__title" aria-label="Empowering Businesses Through Quality, Expertise & Sustainable Solutions.">

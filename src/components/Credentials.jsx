@@ -40,17 +40,6 @@ export default function Credentials() {
           ))}
         </div>
 
-        {/* Transparency Disclaimer Notice */}
-        <Reveal delay={0.2} className="cred-disclaimer-card">
-          <div className="cred-disclaimer-card__icon">
-            <AlertCircle size={22} />
-          </div>
-          <div className="cred-disclaimer-card__text">
-            <h4>Professional Credentials Notice</h4>
-            <p>{credentialsDisclaimer}</p>
-          </div>
-        </Reveal>
-
         {/* Global Standards & Frameworks Sub-Section */}
         <div className="standards-sub">
           <div className="sec-header-center">
