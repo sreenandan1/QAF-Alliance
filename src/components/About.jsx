@@ -47,31 +47,31 @@ export default function About() {
     <section id="about" className="sec sec--cream about-sec">
       <div className="wrap">
         {/* Category tag */}
-        <Reveal className="sec-tag">
+        <Reveal direction="up" className="sec-tag">
           <Sparkles size={14} />
           <span>About QAF Alliance</span>
         </Reveal>
 
         {/* Lead Headline */}
-        <Reveal as="h2" className="about__lead">
+        <Reveal as="h2" direction="up" delay={0.1} className="about__lead">
           {about.headline}
         </Reveal>
 
-        {/* Editorial Grid: Image + Strategic Narrative */}
+        {/* Editorial Grid: Image (Left) + Strategic Narrative & Cards (Right) */}
         <div className="about__editorial">
           {/* Left: Luxury Editorial Visual */}
-          <Reveal className="about__visual-wrap" delay={0.1}>
-          <div className="about__visual-frame">
-            <img
-              src={assetUrl('images/about-luxury.jpg')}
-              alt="QAF Alliance professional food quality & assurance consultancy"
-              className="about__img"
-              onError={(e) => {
-                e.target.onerror = null
-                e.target.src = 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&q=80'
-              }}
-            />
-            <div className="about__visual-overlay" />
+          <Reveal direction="left" className="about__visual-wrap">
+            <div className="about__visual-frame">
+              <img
+                src={assetUrl('images/about-luxury.jpg')}
+                alt="QAF Alliance professional food quality & assurance consultancy"
+                className="about__img"
+                onError={(e) => {
+                  e.target.onerror = null
+                  e.target.src = 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&q=80'
+                }}
+              />
+              <div className="about__visual-overlay" />
 
               {/* Floating prestige badge */}
               <div className="about__prestige-card">
@@ -81,9 +81,9 @@ export default function About() {
             </div>
           </Reveal>
 
-          {/* Right: Narrative + Mission/Vision Cards */}
+          {/* Right: Narrative + Mission/Vision Cards (Staggered) */}
           <div className="about__content">
-            <Reveal delay={0.15}>
+            <Reveal direction="right" delay={0.15}>
               <p className="about__prose-lead">
                 {about.lead}
               </p>
@@ -94,9 +94,9 @@ export default function About() {
               ))}
             </Reveal>
 
-            {/* Mission & Vision luxury cards */}
+            {/* Mission & Vision luxury cards: Staggered 0.15s apart */}
             <div className="about__mv-grid">
-              <Reveal delay={0.25} className="about__mv-card">
+              <Reveal direction="right" delay={0.25} className="about__mv-card">
                 <div className="about__mv-icon">
                   <Target size={22} />
                 </div>
@@ -106,7 +106,7 @@ export default function About() {
                 </div>
               </Reveal>
 
-              <Reveal delay={0.3} className="about__mv-card">
+              <Reveal direction="right" delay={0.4} className="about__mv-card">
                 <div className="about__mv-icon">
                   <Compass size={22} />
                 </div>
@@ -138,7 +138,7 @@ export default function About() {
             {about.coreValues.map((val, idx) => {
               const IconComp = valueIcons[idx] || Award
               return (
-                <Reveal key={val.title} delay={idx * 0.07} className="value-card">
+                <Reveal key={val.title} direction="up" delay={idx * 0.08} className="value-card">
                   <div className="value-card__top">
                     <div className="value-card__icon-box">
                       <IconComp size={22} />

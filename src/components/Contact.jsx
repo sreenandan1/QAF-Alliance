@@ -46,8 +46,8 @@ export default function Contact() {
   return (
     <section id="contact" className="sec sec--cream2 contact-sec">
       <div className="wrap contact">
-        {/* Contact Information & Concierge Details */}
-        <div className="contact__info">
+        {/* Contact Information & Concierge Details (Left Side Reveal) */}
+        <Reveal direction="left" className="contact__info">
           <Reveal className="sec-tag">
             <Sparkles size={14} />
             <span>Connect With Us</span>
@@ -138,10 +138,10 @@ export default function Contact() {
               <span>Instagram Profile</span>
             </a>
           </div>
-        </div>
+        </Reveal>
 
-        {/* Executive Inquiry Form */}
-        <Reveal as="div" className="form-card-lux" delay={0.1}>
+        {/* Executive Inquiry Form (Right Side Reveal) */}
+        <Reveal direction="right" delay={0.15} as="div" className="form-card-lux">
           <div className="form-card-lux__glow" aria-hidden="true" />
           <div className="form-card-lux__header">
             <h3>Request a Consultation</h3>

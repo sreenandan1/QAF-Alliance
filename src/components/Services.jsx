@@ -237,8 +237,8 @@ export default function Services({ onOpenConsultation }) {
               transition={{ duration: 0.3, ease: [0.2, 0.7, 0.2, 1] }}
             >
               <div className="svc-dossier__grid">
-                {/* Column 1: Media, Key Metrics & Inquire Actions (Compact, Controlled Height) */}
-                <div className="svc-dossier__col-media">
+                {/* Column 1: Media, Key Metrics & Inquire Actions (Left Side Reveal) */}
+                <Reveal direction="left" className="svc-dossier__col-media">
                   {/* Cinematic Framed Image */}
                   <div className="svc-dossier__media-frame">
                     <img
@@ -288,10 +288,10 @@ export default function Services({ onOpenConsultation }) {
                       Direct Expert Assessment &bull; UAE & GCC Compliance
                     </span>
                   </div>
-                </div>
+                </Reveal>
 
-                {/* Column 2: Scope of Work & Deliverables Matrix (Compact 2-Column Grid) */}
-                <div className="svc-dossier__col-body">
+                {/* Column 2: Scope of Work & Deliverables Matrix (Right Side Reveal with Stagger) */}
+                <Reveal direction="right" delay={0.15} className="svc-dossier__col-body">
                   {/* Practice Heading */}
                   <div className="svc-dossier__header">
                     <div className="svc-dossier__tag-row">
@@ -302,7 +302,7 @@ export default function Services({ onOpenConsultation }) {
                     <p className="svc-dossier__summary">{current.summary}</p>
                   </div>
 
-                  {/* 2-Column Deliverables Matrix */}
+                  {/* 2-Column Deliverables Matrix with Staggered Item Reveals */}
                   <div className="svc-dossier__scope">
                     <div className="svc-dossier__scope-header">
                       <div className="svc-dossier__scope-title-wrap">
@@ -316,12 +316,17 @@ export default function Services({ onOpenConsultation }) {
 
                     <div className="svc-dossier__matrix">
                       {current.points.map((pt, i) => (
-                        <div key={i} className="svc-dossier__matrix-item">
+                        <Reveal
+                          key={i}
+                          direction="right"
+                          delay={0.2 + (i % 6) * 0.1}
+                          className="svc-dossier__matrix-item"
+                        >
                           <span className="svc-dossier__check-ring">
                             <Check size={12} strokeWidth={2.6} />
                           </span>
                           <span className="svc-dossier__item-text">{pt}</span>
-                        </div>
+                        </Reveal>
                       ))}
                     </div>
                   </div>
@@ -358,7 +363,7 @@ export default function Services({ onOpenConsultation }) {
                       <ChevronRight size={16} />
                     </button>
                   </div>
-                </div>
+                </Reveal>
               </div>
             </motion.div>
           </AnimatePresence>

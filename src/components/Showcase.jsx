@@ -1,6 +1,6 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
-import { ShieldCheck, Award, Sparkles } from 'lucide-react'
+import { ShieldCheck, Award, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import { pillars } from '../data/content.js'
 import { assetUrl } from '../utils/asset.js'
@@ -10,7 +10,7 @@ export default function Showcase({ onOpenConsultation }) {
   const containerRef = useRef(null)
   const portalRef = useRef(null)
   const pillarsRef = useRef(null)
-  const [activePillar, setActivePillar] = useState(0)
+  const [activePillar, setActivePillar] = useState(1)
 
   // Interactive mouse tracking across entire showcase
   const mouseNormX = useMotionValue(0)
@@ -28,7 +28,7 @@ export default function Showcase({ onOpenConsultation }) {
     const scrollLeft = el.scrollLeft
     const firstCard = el.querySelector('.hero-sov__pillar-card')
     const cardWidth = firstCard ? firstCard.offsetWidth : el.offsetWidth * 0.85
-    const gap = 16
+    const gap = 24
     const newIdx = Math.round(scrollLeft / (cardWidth + gap))
     setActivePillar(Math.min(Math.max(newIdx, 0), pillars.length - 1))
   }
@@ -42,6 +42,24 @@ export default function Showcase({ onOpenConsultation }) {
       }
     }
   }
+
+  const handlePrevPillar = () => {
+    const nextIdx = activePillar > 0 ? activePillar - 1 : pillars.length - 1
+    scrollToPillar(nextIdx)
+  }
+
+  const handleNextPillar = () => {
+    const nextIdx = activePillar < pillars.length - 1 ? activePillar + 1 : 0
+    scrollToPillar(nextIdx)
+  }
+
+  // Smoothly center the middle pillar (Innovation) on initial view so side cards peek in
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      scrollToPillar(1)
+    }, 350)
+    return () => clearTimeout(timer)
+  }, [])
 
   const handleMouseMove = (e) => {
     if (!containerRef.current) return
@@ -192,11 +210,33 @@ export default function Showcase({ onOpenConsultation }) {
             </motion.div>
           </motion.div>
         </div>
+      </div>
 
-        {/* ─────────────────────────────────────────────────────────────
-            THE THREE PILLARS (BOTTOM CARDS) - TOUCH CAROUSEL ON MOBILE
-            ───────────────────────────────────────────────────────────── */}
-        <div className="hero-sov__pillars-wrap">
+      {/* ─────────────────────────────────────────────────────────────
+          THE THREE PILLARS (PANORAMIC EDGE-FADING OVERFLOW CAROUSEL)
+          ───────────────────────────────────────────────────────────── */}
+      <div className="hero-sov__pillars-wrap">
+        <div className="hero-sov__pillars-stage">
+          {/* Left Lateral Nav Arrow */}
+          <button
+            type="button"
+            className="hero-sov__pillar-arrow hero-sov__pillar-arrow--prev"
+            onClick={handlePrevPillar}
+            aria-label="Previous foundation pillar"
+          >
+            <ChevronLeft size={22} />
+          </button>
+
+          {/* Right Lateral Nav Arrow */}
+          <button
+            type="button"
+            className="hero-sov__pillar-arrow hero-sov__pillar-arrow--next"
+            onClick={handleNextPillar}
+            aria-label="Next foundation pillar"
+          >
+            <ChevronRight size={22} />
+          </button>
+
           <motion.div
             ref={pillarsRef}
             className="hero-sov__pillars"
@@ -206,34 +246,58 @@ export default function Showcase({ onOpenConsultation }) {
             viewport={{ once: true }}
             transition={{ duration: 0.9 }}
           >
-            {pillars.map((p, idx) => (
-              <div
-                key={p.title}
-                className={`hero-sov__pillar-card ${activePillar === idx ? 'is-active' : ''}`}
-                onClick={() => scrollToPillar(idx)}
-              >
-                <div className="hero-sov__pillar-header">
-                  <span className="hero-sov__pillar-badge">{p.num}</span>
-                  <span className="hero-sov__pillar-sub">{p.subtitle}</span>
+            {pillars.map((p, idx) => {
+              const isActive = activePillar === idx
+              return (
+                <div
+                  key={p.title}
+                  className={`hero-sov__pillar-card ${isActive ? 'is-active' : ''}`}
+                  onClick={() => scrollToPillar(idx)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      scrollToPillar(idx)
+                    }
+                  }}
+                  aria-label={`Pillar ${p.num}: ${p.title} - ${p.subtitle}`}
+                >
+                  <div className="hero-sov__pillar-header">
+                    <span className="hero-sov__pillar-badge">{p.num}</span>
+                    <span className="hero-sov__pillar-sub">{p.subtitle}</span>
+                  </div>
+                  <h2>{p.title}</h2>
+                  <p>{p.text}</p>
+                  {p.tags && p.tags.length > 0 && (
+                    <div className="hero-sov__pillar-tags">
+                      {p.tags.map((tag) => (
+                        <span key={tag} className="hero-sov__pillar-tag">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <h2>{p.title}</h2>
-                <p>{p.text}</p>
-              </div>
-            ))}
+              )
+            })}
           </motion.div>
+        </div>
 
-          {/* Mobile pagination dots indicator */}
-          <div className="hero-sov__pillars-dots" aria-label="Hero Pillars Navigation">
-            {pillars.map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                className={`hero-sov__pillar-dot ${activePillar === idx ? 'is-active' : ''}`}
-                onClick={() => scrollToPillar(idx)}
-                aria-label={`View pillar ${idx + 1}`}
-              />
-            ))}
-          </div>
+        {/* Interactive Luxury Navigation Dots / Pills */}
+        <div className="hero-sov__pillars-dots" aria-label="Hero Pillars Navigation">
+          {pillars.map((p, idx) => (
+            <button
+              key={idx}
+              type="button"
+              className={`hero-sov__pillar-dot ${activePillar === idx ? 'is-active' : ''}`}
+              onClick={() => scrollToPillar(idx)}
+              aria-label={`Focus pillar ${p.num} ${p.title}`}
+            >
+              <span className="dot-num">{p.num}</span>
+              <span className="dot-title">{p.title}</span>
+            </button>
+          ))}
         </div>
       </div>
     </section>

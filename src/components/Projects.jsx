@@ -35,8 +35,8 @@ export default function Projects() {
                 zIndex: n + 1
               }}
             >
-              {/* Narrative Content */}
-              <div className="proj-lux__text">
+              {/* Left Side: Narrative Content */}
+              <Reveal direction="left" className="proj-lux__text">
                 <div className="proj-lux__meta">
                   <span className="proj-lux__counter-pill">Case {String(n + 1).padStart(2, '0')} / 04</span>
                   <span className="proj-lux__sector">{p.sector}</span>
@@ -75,10 +75,10 @@ export default function Projects() {
                     <ArrowRight size={16} />
                   </a>
                 </div>
-              </div>
+              </Reveal>
 
-              {/* Visual & Metric Art Showcase */}
-              <div className="proj-lux__media">
+              {/* Right Side: Visual & Metric Art Showcase */}
+              <Reveal direction="right" delay={0.15} className="proj-lux__media">
                 <img
                   src={p.image}
                   alt={p.title}
@@ -90,13 +90,13 @@ export default function Projects() {
                 />
                 <div className="proj-lux__overlay" />
 
-                {/* Glassmorphic Metric Display */}
-                <div className="proj-lux__stat-card">
+                {/* Staggered Glassmorphic Metric Display */}
+                <Reveal direction="right" delay={0.3} className="proj-lux__stat-card">
                   <div className="proj-lux__stat-gold-ring" />
                   <strong className="proj-lux__metric-num">{p.metric}</strong>
                   <span className="proj-lux__metric-lbl">{p.metricLabel}</span>
-                </div>
-              </div>
+                </Reveal>
+              </Reveal>
             </article>
           ))}
         </div>
