@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Sparkles, ArrowRight, Clock, CheckCircle2, ShieldCheck, Info, ChevronDown, ChevronUp } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, ChevronUp } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import { projects, caseStudyNotice } from '../data/content.js'
 
-export default function Projects() {
+export default function Projects({ onOpenConsultation }) {
   const [expandedProjects, setExpandedProjects] = useState({})
 
   const toggleProject = (idx) => {
@@ -13,115 +13,111 @@ export default function Projects() {
     }))
   }
 
-  return (
-    <section id="projects" className="sec sec--deep projects-sec">
-      <div className="wrap">
-        <div className="sec-header-center">
-          <Reveal className="sec-tag sec-tag--gold">
-            <Sparkles size={14} />
-            <span>Practical Experience & Case Studies</span>
-          </Reveal>
-          <Reveal as="h2" className="h2 sec-title-center">
-            Demonstrated Industry Experience & Impact.
-          </Reveal>
-          <Reveal as="p" className="sec-subtitle-center sec-subtitle-center--light" delay={0.1}>
-            Showcasing real-world practical industry experience across Food Safety Management Systems, sustainability, manufacturing audit readiness, and hospitality mystery audits.
-          </Reveal>
+  const handleInquire = (e) => {
+    if (onOpenConsultation) {
+      e.preventDefault()
+      onOpenConsultation(e)
+    }
+  }
 
-          {/* Professional Portfolio Transparency Note */}
-          <Reveal delay={0.15} className="cs-transparency-pill">
-            <Info size={14} />
-            <span>{caseStudyNotice}</span>
-          </Reveal>
+  return (
+    <section id="projects" className="sec">
+      <div className="wrap">
+        <div className="sec-header">
+          <div>
+            <Reveal className="eyebrow">Selected Experience &amp; Case Studies</Reveal>
+            <Reveal as="h2" className="h2">
+              Demonstrated Industry Experience &amp; Impact.
+            </Reveal>
+          </div>
+          <div>
+            <Reveal as="p" className="sec-header__lead" delay={0.08}>
+              Showcasing real-world practical industry experience across Food Safety Management Systems, sustainability, manufacturing audit readiness, and hospitality mystery audits.
+            </Reveal>
+            <p className="proj-notice">{caseStudyNotice}</p>
+          </div>
         </div>
 
-        <div className="proj-stack-lux">
-          {projects.map((p, n) => (
-            <article
-              className={`proj-lux proj-lux--${p.tone}`}
-              key={p.title}
-              style={{
-                top: `calc(5.2rem + ${n * 26}px)`,
-                zIndex: n + 1
-              }}
-            >
-              {/* Left Side: Narrative Content */}
-              <Reveal direction="left" className="proj-lux__text">
-                <div className="proj-lux__meta">
-                  <span className="proj-lux__counter-pill">Case {String(n + 1).padStart(2, '0')} / 04</span>
-                  <span className="proj-lux__sector">{p.sector}</span>
-                  <span className="proj-lux__badge-exp">{p.caseType}</span>
-                </div>
-
-                <h3 className="proj-lux__title">{p.title}</h3>
-
-                <div className="proj-lux__brief">
-                  <div className="proj-lux__section">
-                    <span className="proj-lux__label">Project Context</span>
-                    <p className="proj-lux__desc">{p.problem}</p>
+        <div className="proj-list">
+          {projects.map((p, n) => {
+            const isExpanded = Boolean(expandedProjects[n])
+            return (
+              <article className="proj-row" key={p.title}>
+                <div>
+                  <div className="proj-row__meta">
+                    <span className="proj-row__num">
+                      Case {String(n + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+                    </span>
+                    <span>&middot;</span>
+                    <span>{p.sector}</span>
+                    <span>&middot;</span>
+                    <span>{p.caseType}</span>
                   </div>
 
-                  <div className="proj-lux__section">
-                    <span className="proj-lux__label">Our Strategic Intervention</span>
-                    <p className="proj-lux__desc">{p.result}</p>
+                  <h3 className="proj-row__title">{p.title}</h3>
+
+                  <div className="proj-row__blocks">
+                    <div>
+                      <span className="proj-row__lbl">Project Context</span>
+                      <p className="proj-row__desc">{p.problem}</p>
+                    </div>
+                    <div>
+                      <span className="proj-row__lbl">Strategic Intervention</span>
+                      <p className="proj-row__desc">{p.result}</p>
+                    </div>
                   </div>
 
-                  <div className="proj-lux__section proj-lux__section--areas">
-                    <button
-                      type="button"
-                      onClick={() => toggleProject(n)}
-                      className="proj-lux__areas-toggle"
-                      aria-expanded={Boolean(expandedProjects[n])}
+                  <button
+                    type="button"
+                    onClick={() => toggleProject(n)}
+                    className="proj-row__areas-toggle"
+                    aria-expanded={isExpanded}
+                  >
+                    <span>Key Focus Areas &amp; Deliverables ({p.areas.length})</span>
+                    {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                  </button>
+
+                  <ul className={`proj-row__areas ${isExpanded ? 'is-expanded' : ''}`}>
+                    {p.areas.map((area) => (
+                      <li key={area}>
+                        <Check size={13} className="proj-row__area-check" />
+                        <span>{area}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="proj-row__cta">
+                    <a
+                      className="link-editorial"
+                      href="#contact"
+                      onClick={handleInquire}
                     >
-                      <span className="proj-lux__label">
-                        Key Focus Areas & Deliverables ({p.areas.length})
-                      </span>
-                      <span className="proj-lux__toggle-icon">
-                        {expandedProjects[n] ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                      </span>
-                    </button>
-
-                    <ul className={`proj-lux__areas-list ${expandedProjects[n] ? 'is-expanded' : ''}`}>
-                      {p.areas.map((area) => (
-                        <li key={area}>
-                          <CheckCircle2 size={14} className="proj-lux__area-check" />
-                          <span>{area}</span>
-                        </li>
-                      ))}
-                    </ul>
+                      <span>Discuss a similar project</span>
+                      <ArrowRight size={15} />
+                    </a>
                   </div>
                 </div>
 
-                <div className="proj-lux__cta-row">
-                  <a className="link-gold proj-lux__link" href="#contact">
-                    <span>Discuss a similar project</span>
-                    <ArrowRight size={16} />
-                  </a>
+                <div>
+                  <div className="proj-row__media-frame">
+                    <img
+                      src={p.image}
+                      alt={p.title}
+                      className="proj-row__img"
+                      onError={(e) => {
+                        e.target.onerror = null
+                        e.target.src = p.fallback
+                      }}
+                    />
+                  </div>
+                  <div className="proj-row__metric-bar">
+                    <strong className="proj-row__metric-val">{p.metric}</strong>
+                    <span className="proj-row__metric-lbl">{p.metricLabel}</span>
+                  </div>
                 </div>
-              </Reveal>
-
-              {/* Right Side: Visual & Metric Art Showcase */}
-              <Reveal direction="right" delay={0.15} className="proj-lux__media">
-                <img
-                  src={p.image}
-                  alt={p.title}
-                  className="proj-lux__img"
-                  onError={(e) => {
-                    e.target.onerror = null
-                    e.target.src = p.fallback
-                  }}
-                />
-                <div className="proj-lux__overlay" />
-
-                {/* Staggered Glassmorphic Metric Display */}
-                <Reveal direction="right" delay={0.3} className="proj-lux__stat-card">
-                  <div className="proj-lux__stat-gold-ring" />
-                  <strong className="proj-lux__metric-num">{p.metric}</strong>
-                  <span className="proj-lux__metric-lbl">{p.metricLabel}</span>
-                </Reveal>
-              </Reveal>
-            </article>
-          ))}
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

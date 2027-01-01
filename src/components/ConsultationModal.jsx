@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Sparkles, ShieldCheck, CheckCircle2, ArrowRight, MessageCircle, Send } from 'lucide-react'
-import { site, services } from '../data/content.js'
+import { X, CheckCircle2, ArrowRight, MessageCircle } from 'lucide-react'
+import { site } from '../data/content.js'
 
 const facilityTypes = [
   'Food Manufacturing & Processing',
@@ -51,25 +51,20 @@ export default function ConsultationModal({ isOpen, onClose }) {
       {isOpen && (
         <div className="modal-overlay" onClick={onClose}>
           <motion.div
-            className="modal-box modal-box--lux"
-            initial={{ opacity: 0, scale: 0.94, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 20 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="modal-box--ed"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
+            aria-label="Request an Advisory Consultation"
           >
-            {/* Modal Golden Ambient Rim */}
-            <div className="modal-box__rim" aria-hidden="true" />
-
-            {/* Header */}
             <div className="modal-box__head">
-              <div className="modal-box__badge">
-                <Sparkles size={13} />
-                <span>Executive Concierge &bull; QAF Alliance</span>
-              </div>
+              <span className="modal-box__eyebrow">Executive Desk &middot; QAF Alliance</span>
               <button
+                type="button"
                 className="modal-box__close"
                 onClick={onClose}
                 aria-label="Close modal"
@@ -79,39 +74,27 @@ export default function ConsultationModal({ isOpen, onClose }) {
             </div>
 
             {!submitted ? (
-              <div className="modal-box__body">
-                <div className="modal-box__title-area">
-                  <h3 className="modal-box__title">
-                    Request an Advisory Consultation
-                  </h3>
-                  <p className="modal-box__subtitle">
-                    Select your operational sector and focus areas. Our senior partners respond promptly.
-                  </p>
-                </div>
+              <div>
+                <h3 className="modal-box__title">Request an Advisory Consultation</h3>
+                <p className="modal-box__subtitle">
+                  Select your operational sector and focus areas. Our senior partners respond promptly.
+                </p>
 
-                {/* Step indicator */}
                 <div className="modal-steps">
                   <div className={`modal-step ${step >= 1 ? 'is-active' : ''}`}>
-                    <span>1</span> Facility Type
+                    <span>01</span> Facility Type
                   </div>
                   <div className={`modal-step ${step >= 2 ? 'is-active' : ''}`}>
-                    <span>2</span> Scope & Goals
+                    <span>02</span> Scope &amp; Goals
                   </div>
                   <div className={`modal-step ${step >= 3 ? 'is-active' : ''}`}>
-                    <span>3</span> Contact Info
+                    <span>03</span> Contact Info
                   </div>
                 </div>
 
-                {/* Step 1: Facility Type */}
                 {step === 1 && (
-                  <motion.div
-                    key="step-1"
-                    initial={{ opacity: 0, x: 10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -10 }}
-                    className="modal-step-content"
-                  >
-                    <label className="modal-label">Select Your Facility or Enterprise Type:</label>
+                  <div>
+                    <label className="modal-label">Select Your Facility or Enterprise Type</label>
                     <div className="modal-options-grid">
                       {facilityTypes.map((item) => (
                         <button
@@ -120,35 +103,29 @@ export default function ConsultationModal({ isOpen, onClose }) {
                           className={`modal-opt-btn ${facility === item ? 'is-selected' : ''}`}
                           onClick={() => setFacility(item)}
                         >
-                          <CheckCircle2 size={15} className="modal-opt-check" />
+                          <CheckCircle2 size={14} className="modal-opt-check" />
                           <span>{item}</span>
                         </button>
                       ))}
                     </div>
 
                     <div className="modal-actions">
+                      <span />
                       <button
                         type="button"
-                        className="btn btn--gold btn--shimmer"
+                        className="btn btn--gold"
                         onClick={() => setStep(2)}
                       >
                         <span>Continue to Advisory Scope</span>
                         <ArrowRight size={15} />
                       </button>
                     </div>
-                  </motion.div>
+                  </div>
                 )}
 
-                {/* Step 2: Scope & Goals */}
                 {step === 2 && (
-                  <motion.div
-                    key="step-2"
-                    initial={{ opacity: 0, x: 10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -10 }}
-                    className="modal-step-content"
-                  >
-                    <label className="modal-label">Select Your Primary Operational Objective:</label>
+                  <div>
+                    <label className="modal-label">Select Your Primary Operational Objective</label>
                     <div className="modal-options-grid">
                       {advisoryScopes.map((item) => (
                         <button
@@ -157,13 +134,13 @@ export default function ConsultationModal({ isOpen, onClose }) {
                           className={`modal-opt-btn ${scope === item ? 'is-selected' : ''}`}
                           onClick={() => setScope(item)}
                         >
-                          <CheckCircle2 size={15} className="modal-opt-check" />
+                          <CheckCircle2 size={14} className="modal-opt-check" />
                           <span>{item}</span>
                         </button>
                       ))}
                     </div>
 
-                    <div className="modal-actions modal-actions--split">
+                    <div className="modal-actions">
                       <button
                         type="button"
                         className="btn btn--ghost"
@@ -173,86 +150,61 @@ export default function ConsultationModal({ isOpen, onClose }) {
                       </button>
                       <button
                         type="button"
-                        className="btn btn--gold btn--shimmer"
+                        className="btn btn--gold"
                         onClick={() => setStep(3)}
                       >
                         <span>Proceed to Details</span>
                         <ArrowRight size={15} />
                       </button>
                     </div>
-                  </motion.div>
+                  </div>
                 )}
 
-                {/* Step 3: Organization Details */}
                 {step === 3 && (
-                  <motion.div
-                    key="step-3"
-                    initial={{ opacity: 0, x: 10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -10 }}
-                    className="modal-step-content"
-                  >
-                    <div className="modal-summary-pill">
-                      <span>Targeting: <b>{scope}</b> for <b>{facility}</b></span>
+                  <div>
+                    <div className="modal-summary-line">
+                      Targeting: <strong>{scope}</strong> for <strong>{facility}</strong>
                     </div>
 
-                    <div className="form-row">
-                      <div className="form-field">
-                        <label>Your Name *</label>
-                        <input
-                          type="text"
-                          value={name}
-                          onChange={(e) => setName(e.target.value)}
-                          placeholder="e.g. Tariq Al Nuaimi"
-                          required
-                        />
-                      </div>
-                      <div className="form-field">
-                        <label>Company / Organization *</label>
-                        <input
-                          type="text"
-                          value={company}
-                          onChange={(e) => setCompany(e.target.value)}
-                          placeholder="e.g. Royal Palace Hospitality"
-                          required
-                        />
-                      </div>
-                    </div>
-
-                    <div className="form-row">
-                      <div className="form-field">
-                        <label>Work Email *</label>
-                        <input
-                          type="email"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          placeholder="name@company.ae"
-                          required
-                        />
-                      </div>
-                      <div className="form-field">
-                        <label>WhatsApp / Phone Number *</label>
-                        <input
-                          type="tel"
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
-                          placeholder="+971 50 123 4567"
-                          required
-                        />
-                      </div>
-                    </div>
-
-                    <div className="form-field">
-                      <label>Specific Requirements or Audit Timeline</label>
+                    <div className="modal-form-grid">
+                      <input
+                        type="text"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Your Name *"
+                        required
+                      />
+                      <input
+                        type="text"
+                        value={company}
+                        onChange={(e) => setCompany(e.target.value)}
+                        placeholder="Company / Organization *"
+                        required
+                      />
+                      <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="Work Email *"
+                        required
+                      />
+                      <input
+                        type="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="WhatsApp / Phone Number *"
+                        required
+                      />
                       <textarea
+                        className="full"
                         rows={2}
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
-                        placeholder="Upcoming inspection date, facility capacity, or specific standards..."
+                        placeholder="Specific requirements, audit timeline, or facility capacity..."
                       />
                     </div>
 
-                    <div className="modal-actions modal-actions--split">
+                    <div className="modal-actions">
                       <button
                         type="button"
                         className="btn btn--ghost"
@@ -263,32 +215,30 @@ export default function ConsultationModal({ isOpen, onClose }) {
 
                       <button
                         type="button"
-                        className="btn btn--gold btn--shimmer btn--luxury-glow"
+                        className="btn btn--gold"
                         onClick={handleWhatsAppSend}
                       >
-                        <MessageCircle size={16} />
-                        <span>Dispatch to WhatsApp VIP Desk</span>
+                        <MessageCircle size={15} />
+                        <span>Dispatch to WhatsApp Desk</span>
                       </button>
                     </div>
 
-                    <p className="modal-privacy-note">
-                      <ShieldCheck size={14} /> Strict non-disclosure confidentiality guaranteed.
+                    <p className="contact-confidentiality">
+                      Strict non-disclosure confidentiality guaranteed.
                     </p>
-                  </motion.div>
+                  </div>
                 )}
               </div>
             ) : (
               <div className="modal-box__submitted">
-                <div className="submitted-check">
-                  <CheckCircle2 size={48} />
-                </div>
+                <CheckCircle2 size={32} style={{ color: 'var(--gold)' }} />
                 <h3>Consultation Request Dispatched</h3>
-                <p>
-                  Thank you, <b>{name || 'valued partner'}</b>. Your inquiry regarding <b>{scope}</b> for <b>{company || facility}</b> has been queued directly for our advisory team.
+                <p style={{ color: 'var(--ink-2)', fontSize: '0.94rem' }}>
+                  Thank you, <strong>{name || 'valued partner'}</strong>. Your inquiry regarding <strong>{scope}</strong> for <strong>{company || facility}</strong> has been queued directly for our advisory team.
                 </p>
                 <button
                   type="button"
-                  className="btn btn--gold btn--shimmer"
+                  className="btn btn--gold"
                   onClick={handleReset}
                 >
                   Done

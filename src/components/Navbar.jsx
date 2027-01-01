@@ -37,19 +37,20 @@ export default function Navbar({ onOpenConsultation }) {
         <button
           type="button"
           onClick={handleCtaClick}
-          className="btn btn--gold btn--shimmer nav__cta"
+          className="btn btn--gold nav__cta"
         >
           <span>Request Consultation</span>
           <ArrowRight size={14} />
         </button>
 
         <button
+          type="button"
           className="nav__burger"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
-          {open ? <X size={26} /> : <Menu size={26} />}
+          {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
@@ -57,10 +58,10 @@ export default function Navbar({ onOpenConsultation }) {
         {open && (
           <motion.div
             className="drawer"
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
           >
             <a href="#top" onClick={() => setOpen(false)}>Home</a>
             {nav.map(([label, href]) => (
@@ -70,7 +71,7 @@ export default function Navbar({ onOpenConsultation }) {
             ))}
             <button
               type="button"
-              className="btn btn--gold btn--shimmer"
+              className="btn btn--gold"
               onClick={handleCtaClick}
             >
               <span>Request Consultation</span>

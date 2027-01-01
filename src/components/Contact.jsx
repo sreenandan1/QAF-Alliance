@@ -1,18 +1,5 @@
 import { useState } from 'react'
-import {
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  Sparkles,
-  Send,
-  CheckCircle2,
-  ShieldCheck,
-  Linkedin,
-  Instagram,
-  ArrowRight,
-  Info
-} from 'lucide-react'
+import { Send, ArrowUpRight } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import { services, site } from '../data/content.js'
 
@@ -44,112 +31,80 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="sec sec--cream2 contact-sec">
-      <div className="wrap contact">
-        {/* Contact Information & Concierge Details (Left Side Reveal) */}
-        <Reveal direction="left" className="contact__info">
-          <Reveal className="sec-tag">
-            <Sparkles size={14} />
-            <span>Connect With Us</span>
-          </Reveal>
-
-          <Reveal as="h2" className="h2 contact__heading">
-            Let's Connect. Let's Grow Together.
-          </Reveal>
-
-          <Reveal as="p" className="contact__lead" delay={0.1}>
+    <section id="contact" className="sec sec--alt">
+      <div className="wrap contact-split">
+        <Reveal direction="left">
+          <div className="eyebrow">Connect With Us</div>
+          <h2 className="h2">Let&apos;s Connect. Let&apos;s Grow Together.</h2>
+          <p className="sec-header__lead">
             Whether you are looking to strengthen food safety compliance, improve quality performance, develop your workforce, or implement sustainable business practices, QAF Alliance is ready to support your journey.
-          </Reveal>
+          </p>
 
-          {/* Call to action highlight */}
-          <Reveal delay={0.15} className="contact__cta-box">
-            <h4>Looking for a reliable partner in Food Safety, Quality & Sustainability?</h4>
-            <p>Let's discuss your business requirements and explore how QAF Alliance can support your organisation.</p>
-          </Reveal>
-
-          <Reveal delay={0.2} className="contact__assurance-card">
-            <ShieldCheck size={22} className="contact__assurance-icon" />
-            <div>
-              <p className="contact__assurance-title">Strict Confidentiality Assured</p>
-              <p className="contact__assurance-sub">All consultations and client proprietary information protected by strict non-disclosure.</p>
+          <div className="contact-meta-list">
+            <div className="contact-meta-row">
+              <span className="contact-meta-row__lbl">Location</span>
+              <span className="contact-meta-row__val">{site.name} &middot; {site.location}</span>
             </div>
-          </Reveal>
-
-          <ul className="contact__list">
-            <li>
-              <div className="contact__icon-box"><MapPin size={18} /></div>
-              <div>
-                <span className="contact__meta-lbl">Location</span>
-                <span className="contact__meta-val">{site.name} &bull; {site.location}</span>
-              </div>
-            </li>
-            <li>
-              <div className="contact__icon-box"><Mail size={18} /></div>
-              <div>
-                <span className="contact__meta-lbl">Business Email</span>
-                <span className="contact__meta-val">
-                  {site.email} <small className="contact__meta-note">(Official email to be confirmed)</small>
-                </span>
-              </div>
-            </li>
-            <li>
-              <div className="contact__icon-box"><Phone size={18} /></div>
-              <div>
-                <span className="contact__meta-lbl">Telephone / WhatsApp</span>
-                <span className="contact__meta-val">
-                  Business contact number &bull; to be confirmed
-                </span>
-              </div>
-            </li>
-            <li>
-              <div className="contact__icon-box contact__icon-box--wa"><MessageCircle size={18} /></div>
-              <div>
-                <span className="contact__meta-lbl">Instant Consultation Desk</span>
+            <div className="contact-meta-row">
+              <span className="contact-meta-row__lbl">Business Email</span>
+              <span className="contact-meta-row__val">
+                {site.email} <small>(Official email to be confirmed)</small>
+              </span>
+            </div>
+            <div className="contact-meta-row">
+              <span className="contact-meta-row__lbl">Telephone</span>
+              <span className="contact-meta-row__val">
+                Business contact number &middot; to be confirmed
+              </span>
+            </div>
+            <div className="contact-meta-row">
+              <span className="contact-meta-row__lbl">Direct Desk</span>
+              <span className="contact-meta-row__val">
                 <a
                   href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello QAF Alliance, I would like to inquire about your services.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="contact__meta-val contact__wa-link"
                 >
                   Message via WhatsApp &rarr;
                 </a>
-              </div>
-            </li>
-          </ul>
+              </span>
+            </div>
+          </div>
 
-          {/* Social Profiles */}
-          <div className="contact__social-row">
+          <p className="contact-confidentiality">
+            Strict Confidentiality Assured &mdash; all consultations and client proprietary information are protected under strict non-disclosure.
+          </p>
+
+          <div className="contact-socials">
             <a
               href={site.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="contact__social-pill"
+              className="link-editorial"
             >
-              <Linkedin size={16} />
-              <span>LinkedIn Profile</span>
+              <span>LinkedIn</span>
+              <ArrowUpRight size={14} />
             </a>
             <a
               href={site.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="contact__social-pill"
+              className="link-editorial"
             >
-              <Instagram size={16} />
-              <span>Instagram Profile</span>
+              <span>Instagram</span>
+              <ArrowUpRight size={14} />
             </a>
           </div>
         </Reveal>
 
-        {/* Executive Inquiry Form (Right Side Reveal) */}
-        <Reveal direction="right" delay={0.15} as="div" className="form-card-lux">
-          <div className="form-card-lux__glow" aria-hidden="true" />
-          <div className="form-card-lux__header">
+        <Reveal direction="right" delay={0.1} as="div" className="form-panel">
+          <div className="form-panel__head">
             <h3>Request a Consultation</h3>
             <p>Share your operational requirements and our team will get back to you promptly.</p>
           </div>
 
-          <form className="form-lux" onSubmit={submit}>
-            <div className="form-lux__row">
+          <form className="form-ed" onSubmit={submit}>
+            <div className="form-ed__row">
               <label>
                 <span>Full Name *</span>
                 <input
@@ -170,7 +125,7 @@ export default function Contact() {
               </label>
             </div>
 
-            <div className="form-lux__row">
+            <div className="form-ed__row">
               <label>
                 <span>Work Email *</span>
                 <input
@@ -206,7 +161,7 @@ export default function Contact() {
             </label>
 
             <label>
-              <span>Business Requirements & Scope *</span>
+              <span>Business Requirements &amp; Scope *</span>
               <textarea
                 name="message"
                 rows={4}
@@ -218,21 +173,20 @@ export default function Contact() {
             <button
               type="submit"
               disabled={state === 'busy'}
-              className="btn btn--gold btn--shimmer btn--full"
+              className="btn btn--gold btn--full"
             >
               <span>{state === 'busy' ? 'Sending Request...' : 'Submit Consultation Request'}</span>
               <Send size={15} />
             </button>
 
             {state === 'sent' && (
-              <div className="form-lux__sent">
-                <CheckCircle2 size={16} />
-                <span>Thank you. Your consultation request has been received.</span>
+              <div className="form-ed__ok">
+                Thank you. Your consultation request has been received.
               </div>
             )}
             {state === 'error' && (
-              <div className="form-lux__error">
-                <span>An error occurred. Please message our desk directly via WhatsApp.</span>
+              <div className="form-ed__ok">
+                An error occurred. Please message our desk directly via WhatsApp.
               </div>
             )}
           </form>

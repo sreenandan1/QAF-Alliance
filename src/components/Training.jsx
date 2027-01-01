@@ -1,17 +1,6 @@
 import { useState, useMemo, useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import {
-  Sparkles,
-  Check,
-  Clock,
-  GraduationCap,
-  Users,
-  Search,
-  ArrowRight,
-  BookOpen,
-  ChevronDown,
-  ChevronUp
-} from 'lucide-react'
+import { Search, ArrowRight, ChevronDown, ChevronUp } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import { trainingDomains, trainingNote } from '../data/content.js'
 
@@ -21,12 +10,10 @@ export default function Training({ onOpenConsultation }) {
   const [expandedMobile, setExpandedMobile] = useState(false)
   const currentDomain = trainingDomains[activeDomainIdx]
 
-  // Reset mobile expansion when switching domain or searching
   useEffect(() => {
     setExpandedMobile(false)
   }, [activeDomainIdx, searchQuery])
 
-  // Filtered courses based on domain and search term
   const displayedCourses = useMemo(() => {
     const q = searchQuery.toLowerCase().trim()
     if (!q) return currentDomain.courses
@@ -39,7 +26,7 @@ export default function Training({ onOpenConsultation }) {
     )
   }, [currentDomain, searchQuery])
 
-  const handleCourseInquire = (courseTitle, e) => {
+  const handleCourseInquire = (e) => {
     if (onOpenConsultation) {
       e.preventDefault()
       onOpenConsultation(e)
@@ -47,72 +34,60 @@ export default function Training({ onOpenConsultation }) {
   }
 
   return (
-    <section id="training" className="sec sec--cream2 training-sec">
+    <section id="training" className="sec sec--alt">
       <div className="wrap">
-        {/* Centered Editorial Header */}
-        <div className="sec-header-center">
-          <Reveal className="sec-tag">
-            <Sparkles size={14} />
-            <span>Training Programmes</span>
-          </Reveal>
-          <Reveal as="h2" className="h2 sec-title-center">
-            Developing Competent Professionals Through Practical Training.
-          </Reveal>
-          <Reveal as="p" className="sec-subtitle-center" delay={0.1}>
-            Industry-focused training programmes designed to strengthen operational habits, enhance regulatory compliance, and build sustainable food safety culture.
-          </Reveal>
-
-          {/* Delivery Note Callout Pill */}
-          <Reveal delay={0.15} className="train__delivery-card-centered">
-            <GraduationCap size={20} className="train__badge-icon" />
-            <span><b>Flexible Delivery:</b> {trainingNote}</span>
-          </Reveal>
+        <div className="sec-header">
+          <div>
+            <Reveal className="eyebrow">Training Programmes</Reveal>
+            <Reveal as="h2" className="h2">
+              Developing Competent Professionals Through Practical Training.
+            </Reveal>
+          </div>
+          <div>
+            <Reveal as="p" className="sec-header__lead" delay={0.08}>
+              Industry-focused training programmes designed to strengthen operational habits, enhance regulatory compliance, and build sustainable food safety culture.
+            </Reveal>
+            <p className="train-note">{trainingNote}</p>
+          </div>
         </div>
 
-        {/* Domain Selection Tabs & Search Bar */}
-        <div className="train__controls-row">
-          <div className="train__domain-tabs" role="tablist" aria-label="Training Domains">
+        <div className="train-toolbar">
+          <div className="train-tabs" role="tablist" aria-label="Training Domains">
             {trainingDomains.map((domain, idx) => {
               const isSelected = idx === activeDomainIdx
               return (
                 <button
                   key={domain.id}
+                  type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  className={`train__domain-btn ${isSelected ? 'is-active' : ''}`}
+                  className={`train-tab ${isSelected ? 'is-active' : ''}`}
                   onClick={() => {
                     setActiveDomainIdx(idx)
                     setSearchQuery('')
                   }}
                 >
-                  <span className="train__domain-count">{domain.courses.length}</span>
-                  <span className="train__domain-label">{domain.name}</span>
-                  {isSelected && (
-                    <motion.div
-                      layoutId="train-domain-active"
-                      className="train__domain-active-bar"
-                      transition={{ type: 'spring', stiffness: 450, damping: 35 }}
-                    />
-                  )}
+                  <span>{domain.name}</span>
+                  <span className="train-tab__count">{domain.courses.length}</span>
                 </button>
               )
             })}
           </div>
 
-          {/* Quick Course Search */}
-          <div className="train__search-box">
-            <Search size={16} className="train__search-icon" />
+          <div className="train-search">
+            <Search size={15} className="train-search__icon" />
             <input
               type="text"
               placeholder="Search syllabus..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="train__search-input"
+              className="train-search__input"
+              aria-label="Search training syllabus"
             />
             {searchQuery && (
               <button
                 type="button"
-                className="train__search-clear"
+                className="train-search__clear"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
               >
@@ -122,60 +97,49 @@ export default function Training({ onOpenConsultation }) {
           </div>
         </div>
 
-        {/* Active Domain Info Banner */}
-        <div className="train__domain-banner">
-          <div>
-            <span className="train__domain-badge">{currentDomain.badge}</span>
-            <h3 className="train__domain-title">{currentDomain.name}</h3>
-          </div>
-          <p className="train__domain-desc">{currentDomain.desc}</p>
+        <div className="train-domain-meta">
+          <h3 className="train-domain-meta__title">
+            {currentDomain.name} &mdash; {currentDomain.badge}
+          </h3>
+          <p className="train-domain-meta__desc">{currentDomain.desc}</p>
         </div>
 
-        {/* Full-Width Course Cards Grid */}
         <AnimatePresence mode="wait">
           <motion.div
             key={currentDomain.id + searchQuery}
-            className="train__grid-full"
-            initial={{ opacity: 0, y: 12 }}
+            className="train-table"
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
           >
             {displayedCourses.length > 0 ? (
               displayedCourses.map((course, cIdx) => (
                 <div
                   key={course.title}
-                  className={`course-card-lux ${
-                    cIdx >= 3 && !expandedMobile ? 'course-card-lux--hidden-mobile' : ''
+                  className={`train-row ${
+                    cIdx >= 3 && !expandedMobile ? 'course-row--hidden-mobile' : ''
                   }`}
                 >
-                  <div className="course-card-lux__top">
-                    <span className="course-card-lux__num">
-                      {cIdx < 9 ? `0${cIdx + 1}` : cIdx + 1}
-                    </span>
-                    <span className="course-card-lux__duration">
-                      <Clock size={13} />
-                      {course.duration}
-                    </span>
+                  <span className="train-row__num">
+                    {String(cIdx + 1).padStart(2, '0')}
+                  </span>
+
+                  <div>
+                    <h4 className="train-row__title">{course.title}</h4>
+                    <span className="train-row__target">{course.target}</span>
                   </div>
 
-                  <h4 className="course-card-lux__title">{course.title}</h4>
+                  <p className="train-row__highlights">{course.highlights}</p>
 
-                  <div className="course-card-lux__target">
-                    <Users size={13} />
-                    <span><b>Audience:</b> {course.target}</span>
-                  </div>
-
-                  <p className="course-card-lux__highlights">
-                    {course.highlights}
-                  </p>
+                  <span className="train-row__duration">{course.duration}</span>
 
                   <button
                     type="button"
-                    onClick={(e) => handleCourseInquire(course.title, e)}
-                    className="course-card-lux__action"
+                    onClick={handleCourseInquire}
+                    className="train-row__action"
                   >
-                    <span>Inquire About Syllabus</span>
+                    <span>Inquire</span>
                     <ArrowRight size={14} />
                   </button>
                 </div>
@@ -186,7 +150,7 @@ export default function Training({ onOpenConsultation }) {
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="btn btn--gold btn--shimmer"
+                  className="btn btn--outline-gold"
                 >
                   Clear Filter
                 </button>
@@ -195,13 +159,12 @@ export default function Training({ onOpenConsultation }) {
           </motion.div>
         </AnimatePresence>
 
-        {/* Mobile Progressive Disclosure: Expand / Collapse Courses */}
         {displayedCourses.length > 3 && (
           <div className="train__mobile-expand-wrap">
             <button
               type="button"
               onClick={() => setExpandedMobile(!expandedMobile)}
-              className="train__mobile-expand-btn"
+              className="btn btn--ghost btn--full"
               aria-label={expandedMobile ? 'Show fewer courses' : 'Show all courses in this domain'}
             >
               <span>

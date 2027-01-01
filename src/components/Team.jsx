@@ -1,4 +1,3 @@
-import { Sparkles, Award, CheckCircle2, ShieldCheck } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import { team } from '../data/content.js'
 
@@ -8,61 +7,54 @@ export default function Team() {
   if (!leader) return null
 
   return (
-    <section id="team" className="sec sec--cream team-sec">
+    <section id="team" className="sec">
       <div className="wrap">
-        <div className="sec-header-center">
-          <Reveal className="sec-tag">
-            <Sparkles size={14} />
-            <span>Executive Leadership</span>
-          </Reveal>
-          <Reveal as="h2" className="h2 sec-title-center">
-            Technical Leadership & Operational Mastery.
-          </Reveal>
-          <Reveal as="p" className="sec-subtitle-center" delay={0.1}>
+        <div className="sec-header">
+          <div>
+            <Reveal className="eyebrow">Executive Leadership</Reveal>
+            <Reveal as="h2" className="h2">
+              Technical Leadership &amp; Operational Mastery.
+            </Reveal>
+          </div>
+          <Reveal as="p" className="sec-header__lead" delay={0.08}>
             Hands-on professional leadership combining technical food science expertise, regulatory compliance acumen, and 15+ years of real-world UAE industry experience.
           </Reveal>
         </div>
 
-        {/* Executive Leadership Spotlight (Centered Single Executive Profile) */}
-        <div className="team-exec-grid team-exec-grid--single">
-          <Reveal delay={0.15} className="team-exec-card team-exec-card--spotlight">
-            {/* Header Row: Monogram Seal + Role Info */}
-            <div className="team-exec-card__head">
-              <div className="team-exec-card__seal">
-                <span className="team-exec-card__initials">{leader.initials || 'NA'}</span>
-                <div className="team-exec-card__seal-ring" aria-hidden="true" />
-              </div>
+        <div className="team-dossier">
+          <Reveal direction="left" className="team-dossier__aside">
+            <div className="team-dossier__monogram">{leader.initials || 'NA'}</div>
+            <h3 className="team-dossier__name">{leader.name}</h3>
+            <p className="team-dossier__role">{leader.role}</p>
 
-              <div className="team-exec-card__titles">
-                <div className="team-exec-card__badge-row">
-                  <span className="team-exec-card__exp-pill">{leader.experience}</span>
-                  <span className="team-exec-card__status-pill">
-                    <ShieldCheck size={13} />
-                    Verified Industry Expert
-                  </span>
-                </div>
-                <h3 className="team-exec-card__name">{leader.name}</h3>
-                <p className="team-exec-card__role">{leader.role}</p>
-                <span className="team-exec-card__cred">
-                  <Award size={14} />
-                  {leader.credentials}
-                </span>
-              </div>
-            </div>
+            <ul className="team-dossier__meta-list">
+              <li>
+                <strong>Credentials</strong>
+                <span>{leader.credentials}</span>
+              </li>
+              <li>
+                <strong>Track Record</strong>
+                <span>{leader.experience}</span>
+              </li>
+              <li>
+                <strong>Verification</strong>
+                <span>Verified Industry Expert</span>
+              </li>
+            </ul>
+          </Reveal>
 
-            {/* Narrative Bio */}
-            <p className="team-exec-card__bio">{leader.bio}</p>
+          <Reveal direction="right" delay={0.1}>
+            <p className="team-dossier__bio">{leader.bio}</p>
 
-            {/* Specialisations Grid */}
             {leader.specialisations && (
-              <div className="team-exec-card__specs">
-                <span className="team-exec-card__specs-title">
-                  Core Specialisations & Executive Focus Areas:
+              <div>
+                <span className="team-dossier__specs-title">
+                  Core Specialisations &amp; Executive Focus Areas
                 </span>
-                <ul className="team-exec-card__specs-list">
-                  {leader.specialisations.map((spec) => (
+                <ul className="team-dossier__specs">
+                  {leader.specialisations.map((spec, idx) => (
                     <li key={spec}>
-                      <CheckCircle2 size={14} className="team-exec-card__check" />
+                      <span>{String(idx + 1).padStart(2, '0')}</span>
                       <span>{spec}</span>
                     </li>
                   ))}
